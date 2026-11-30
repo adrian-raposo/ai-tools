@@ -7,6 +7,21 @@ interface ChatMessage {
   content: string;
 }
 
+function PortfolioVideo({ id, title, type }: { id: string; title: string; type: string }) {
+  return (
+    <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer" className="video-card">
+      <div className="video-thumb">
+        <img src={`https://img.youtube.com/vi/${id}/mqdefault.jpg`} alt="" loading="lazy" />
+        <div className="video-play" aria-hidden="true">▶</div>
+      </div>
+      <div className="video-meta">
+        <span className="video-type">{type}</span>
+        <p className="video-title">{title}</p>
+      </div>
+    </a>
+  );
+}
+
 export default function Home() {
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
   const [overlayMessages, setOverlayMessages] = useState<ChatMessage[]>([]);
@@ -494,9 +509,9 @@ export default function Home() {
       {/* PORTFOLIO */}
       <section id="sa-portfolio">
         <p className="slabel reveal from-left">Work samples</p>
-        <h2 className="stitle reveal from-left rd1">Documentation &amp; Video</h2>
+        <h2 className="stitle reveal from-left rd1">Documentation, In-App &amp; Video</h2>
         <div className="sdivider reveal" />
-        <p className="tools-intro reveal">Live documentation sites I&apos;ve built and managed — plus video content I&apos;ve scripted, recorded, voiced, edited, and published end to end.</p>
+        <p className="tools-intro reveal">Documentation sites I&apos;ve built and managed, in-app announcements I&apos;ve designed and launched, and videos I&apos;ve produced.</p>
 
         {/* Docs */}
         <div className="portfolio-docs reveal rd1">
@@ -538,6 +553,20 @@ export default function Home() {
           </div>
         </div>
 
+        <div className="portfolio-docs reveal rd2">
+          <h3 className="portfolio-sublabel">In-App Release Announcements</h3>
+          <p className="portfolio-video-note">
+            I built the HTML and CSS design from scratch in Gainsight PX. Five products use it to bring the most important updates to users&apos; attention as they work in the product.
+          </p>
+          <p className="portfolio-video-note">
+            For each release, I work with Product Operations to pick the top five or six updates, then turn the release notes into short in-app copy. I partner with Product Marketing on copy review and graphics, then QA, test, and launch each announcement. I&apos;ve also used Whatfix and Pendo for digital adoption.
+          </p>
+          <div className="docs-grid">
+            <PortfolioVideo id="bZqYg6MuujM" title="In-App Release Announcement 1" type="Gainsight PX" />
+            <PortfolioVideo id="fTwAgYxG8To" title="In-App Release Announcement 2" type="Gainsight PX" />
+          </div>
+        </div>
+
         {/* Videos */}
         <div className="portfolio-videos reveal rd2">
           <p className="portfolio-sublabel">Video Production</p>
@@ -550,16 +579,7 @@ export default function Home() {
               { id: "tfKBH9tMhGk", title: "Guidelines for Manager Evaluation", type: "Org Video" },
               { id: "4LcyQc4sgWY", title: "Making Payments in Customer Portal", type: "Tutorial" },
             ].map((v) => (
-              <a key={v.id} href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer" className="video-card">
-                <div className="video-thumb">
-                  <img src={`https://img.youtube.com/vi/${v.id}/mqdefault.jpg`} alt={v.title} loading="lazy" />
-                  <div className="video-play">▶</div>
-                </div>
-                <div className="video-meta">
-                  <span className="video-type">{v.type}</span>
-                  <p className="video-title">{v.title}</p>
-                </div>
-              </a>
+              <PortfolioVideo key={v.id} {...v} />
             ))}
           </div>
 
@@ -579,16 +599,7 @@ export default function Home() {
                 { id: "wgqQo3RvdBw", title: "Having Effective Meetings", type: "Org Video" },
                 { id: "Fy5sgsjCp3U", title: "Introduction to Leasing MQ", type: "Tutorial" },
               ].map((v) => (
-                <a key={v.id} href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer" className="video-card">
-                  <div className="video-thumb">
-                    <img src={`https://img.youtube.com/vi/${v.id}/mqdefault.jpg`} alt={v.title} loading="lazy" />
-                    <div className="video-play">▶</div>
-                  </div>
-                  <div className="video-meta">
-                    <span className="video-type">{v.type}</span>
-                    <p className="video-title">{v.title}</p>
-                  </div>
-                </a>
+                <PortfolioVideo key={v.id} {...v} />
               ))}
             </div>
           )}
