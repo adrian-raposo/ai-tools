@@ -7,9 +7,22 @@ interface ChatMessage {
   content: string;
 }
 
-function PortfolioVideo({ id, title, type }: { id: string; title: string; type: string }) {
+type VideoSample = { id: string; title: string };
+
+function PortfolioVideo({ id, title, type, onPlay }: VideoSample & { type: string; onPlay: (video: VideoSample) => void }) {
   return (
-    <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer" className="video-card">
+    <a
+      href={`https://www.youtube.com/watch?v=${id}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="video-card"
+      aria-haspopup="dialog"
+      onClick={(event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        onPlay({ id, title });
+      }}
+    >
       <div className="video-thumb">
         <img src={`https://img.youtube.com/vi/${id}/mqdefault.jpg`} alt="" loading="lazy" />
         <div className="video-play" aria-hidden="true">▶</div>
@@ -23,6 +36,14 @@ function PortfolioVideo({ id, title, type }: { id: string; title: string; type: 
 }
 
 export default function Home() {
+  const [activeVideo, setActiveVideo] = useState<VideoSample | null>(null);
+  const videoDialogRef = useRef<HTMLDialogElement>(null);
+
+  const playVideo = (video: VideoSample) => {
+    setActiveVideo(video);
+    videoDialogRef.current?.showModal();
+  };
+
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([]);
   const [overlayMessages, setOverlayMessages] = useState<ChatMessage[]>([]);
   const [chatInput, setChatInput] = useState("");
@@ -562,8 +583,8 @@ export default function Home() {
             For each release, I work with Product Operations to pick the top five or six updates, then turn the release notes into short in-app copy. I partner with Product Marketing on copy review and graphics, then QA, test, and launch each announcement. I&apos;ve also used Whatfix and Pendo for digital adoption.
           </p>
           <div className="docs-grid">
-            <PortfolioVideo id="bZqYg6MuujM" title="In-App Release Announcement 1" type="Gainsight PX" />
-            <PortfolioVideo id="fTwAgYxG8To" title="In-App Release Announcement 2" type="Gainsight PX" />
+            <PortfolioVideo id="bZqYg6MuujM" title="In-App Release Announcement 1" type="Gainsight PX" onPlay={playVideo} />
+            <PortfolioVideo id="fTwAgYxG8To" title="In-App Release Announcement 2" type="Gainsight PX" onPlay={playVideo} />
           </div>
         </div>
 
@@ -579,7 +600,7 @@ export default function Home() {
               { id: "tfKBH9tMhGk", title: "Guidelines for Manager Evaluation", type: "Org Video" },
               { id: "4LcyQc4sgWY", title: "Making Payments in Customer Portal", type: "Tutorial" },
             ].map((v) => (
-              <PortfolioVideo key={v.id} {...v} />
+              <PortfolioVideo key={v.id} {...v} onPlay={playVideo} />
             ))}
           </div>
 
@@ -599,12 +620,38 @@ export default function Home() {
                 { id: "wgqQo3RvdBw", title: "Having Effective Meetings", type: "Org Video" },
                 { id: "Fy5sgsjCp3U", title: "Introduction to Leasing MQ", type: "Tutorial" },
               ].map((v) => (
-                <PortfolioVideo key={v.id} {...v} />
+                <PortfolioVideo key={v.id} {...v} onPlay={playVideo} />
               ))}
             </div>
           )}
         </div>
       </section>
+
+      <dialog
+        ref={videoDialogRef}
+        className="video-dialog"
+        aria-labelledby="video-dialog-title"
+        onClose={() => setActiveVideo(null)}
+      >
+        <div className="video-dialog-header">
+          <h2 id="video-dialog-title">{activeVideo?.title}</h2>
+          <button type="button" onClick={() => videoDialogRef.current?.close()}>Close</button>
+        </div>
+        {activeVideo && (
+          <>
+            <iframe
+              src={`https://www.youtube.com/embed/${activeVideo.id}?autoplay=1&playsinline=1`}
+              title={activeVideo.title}
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+            <a className="doc-link video-dialog-fallback" href={`https://www.youtube.com/watch?v=${activeVideo.id}`} target="_blank" rel="noopener noreferrer">
+              Open on YouTube ↗
+            </a>
+          </>
+        )}
+      </dialog>
 
       {/* SKILLS */}
       <section id="sa-skills">
