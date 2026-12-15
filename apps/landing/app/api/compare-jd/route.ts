@@ -45,7 +45,27 @@ export async function POST(req: Request) {
           temperature: 0.1,
           reasoning_effort: "low",
           max_tokens: 1800,
-          response_format: { type: "json_object" },
+          response_format: {
+            type: "json_schema",
+            json_schema: {
+              name: "comparison",
+              strict: true,
+              schema: {
+                type: "object",
+                additionalProperties: false,
+                required: ["fit", "managesWriters", "strengths", "learning"],
+                properties: {
+                  fit: {
+                    type: "string",
+                    enum: ["strong", "partial", "limited", "unclear"],
+                  },
+                  managesWriters: { type: "boolean" },
+                  strengths: { type: "array", items: { type: "string" } },
+                  learning: { type: "array", items: { type: "string" } },
+                },
+              },
+            },
+          },
           messages: [
             { role: "system", content: comparisonPrompt(description) },
             {
