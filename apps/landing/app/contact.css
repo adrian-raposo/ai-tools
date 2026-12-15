@@ -1,0 +1,74 @@
+#contact .panel-content {
+  width: min(88%, 1280px);
+}
+#contact-title {
+  font-size: clamp(44px, min(5vw, 8.5vh), 80px);
+  letter-spacing: -0.065em;
+  line-height: 1.04;
+  font-weight: 600;
+  margin: clamp(16px, 3vh, 32px) 0;
+}
+#contact-title em {
+  font-style: normal;
+  color: var(--blue);
+}
+.contact-intro p {
+  text-wrap: pretty;
+  font-size: clamp(17px, 1.32vw, 21px);
+  max-width: 42ch;
+  line-height: 1.55;
+}
+#contact .contact-location {
+  max-width: none;
+  text-wrap: balance;
+  font-size: clamp(13px, 1vw, 16px);
+  margin-top: 2.4vh;
+  color: var(--text);
+  font-weight: 500;
+}
+#contact .contact-link {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(12px, 1.3vw, 22px);
+  padding: clamp(14px, 2.2vh, 25px) clamp(16px, 1.7vw, 28px);
+}
+.contact-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--tint);
+  color: var(--blue);
+}
+.contact-link strong {
+  font-size: clamp(18px, 1.32vw, 22px);
+  letter-spacing: -0.03em;
+}
+.contact-address {
+  display: block;
+  color: var(--muted);
+  font-size: clamp(14px, 1.04vw, 16px);
+}
+.contact-link > span:last-child {
+  color: var(--blue);
+  font-size: 22px;
+}
+#contact footer {
+  margin-top: clamp(26px, 7vh, 88px);
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+@media (max-width: 959px) {
+  #contact .contact-links {
+    margin-top: 28px;
+  }
+  #contact .contact-link {
+    padding: 12px;
+  }
+  .contact-icon {
+    width: 36px;
+    height: 36px;
+  }
+}

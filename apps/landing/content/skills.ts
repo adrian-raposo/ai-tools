@@ -1,0 +1,138 @@
+export const skillAreas = [
+  {
+    group: "Leadership",
+    title: "Team leadership",
+    example:
+      "I plan releases with the team, review drafts and work with each writer on a development plan.",
+    skills: [
+      "Hiring & onboarding",
+      "Mentoring",
+      "Performance reviews",
+      "Resource planning",
+      "Agile delivery",
+    ],
+    tools: [
+      "Jira",
+      "Confluence",
+      "Notion",
+      "Google Workspace",
+      "Microsoft Office",
+    ],
+  },
+  {
+    group: "Content",
+    title: "Documentation strategy",
+    example:
+      "I use structured authoring and minimalism to organize guides around user tasks and reuse instructions across topics.",
+    skills: [
+      "Technical writing",
+      "Topic-based authoring",
+      "Information architecture",
+      "Content governance",
+      "UX writing",
+      "Editorial review",
+    ],
+    tools: [
+      "NICE CXone Expert",
+      "Adobe RoboHelp",
+      "WordPress",
+      "Document360 migration prep",
+    ],
+  },
+  {
+    group: "AI",
+    title: "AI & automation",
+    example:
+      "I built a RAG app for asking questions about docs and helped writers turn product requirements into first drafts.",
+    skills: [
+      "Prompt engineering",
+      "LLM integration",
+      "AI agents",
+      "AI-assisted review",
+      "Chrome extensions",
+    ],
+    tools: [
+      "ChatGPT",
+      "Custom GPTs",
+      "Claude Skills",
+      "Claude Code",
+      "Codex",
+      "Groq API",
+      "GPT-OSS 20B",
+      "Llama",
+      "Lovable",
+      "Next.js",
+      "TypeScript",
+      "GitHub",
+      "Vercel",
+    ],
+  },
+  {
+    group: "Digital adoption",
+    title: "Digital adoption",
+    example:
+      "I introduced in-app release announcements across five products and built the layouts in HTML and CSS.",
+    skills: [
+      "Onboarding",
+      "Contextual help",
+      "Feature announcements",
+      "Usability testing",
+      "Platform evaluation",
+    ],
+    tools: [
+      "Gainsight PX",
+      "Whatfix",
+      "HTML",
+      "CSS",
+      "Figma",
+      "Pendo & Userpilot exposure",
+    ],
+  },
+  {
+    group: "Media & learning",
+    title: "Training & multimedia",
+    example:
+      "I’ve narrated leasing tutorials, built e-learning courses and trained sales teams and customers on site.",
+    skills: [
+      "Instructional design",
+      "LMS publishing",
+      "Scriptwriting",
+      "Video editing",
+      "Voice-over",
+      "Product training",
+    ],
+    tools: [
+      "Premiere Pro",
+      "Camtasia",
+      "Adobe Captivate",
+      "Snagit",
+      "Audacity",
+      "Photoshop",
+      "Skilljar",
+    ],
+  },
+  {
+    group: "Data",
+    title: "Help Center operations",
+    example:
+      "I use search terms and ratings to prioritize updates. I also built a workflow that sends reader feedback to Jira.",
+    skills: [
+      "Content analytics",
+      "SEO",
+      "Taxonomy",
+      "Content audits",
+      "Migration planning",
+      "Workflow automation",
+    ],
+    tools: [
+      "Python",
+      "CMS APIs",
+      "REST APIs",
+      "Claude Cowork",
+      "JavaScript",
+      "Google Sheets",
+      "Apps Script",
+      "Jira",
+    ],
+  },
+];
